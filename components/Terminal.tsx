@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { COMMANDS } from '@/data/commands';
 import { Prompt } from "./Prompt";
+import WaterReflectionText from "./WaterReflectionText";
+import ParallaxLayer from "./ParallaxLayer";
 
 interface LogEntry {
   command?: string;
@@ -86,16 +88,22 @@ export default function Terminal() {
   };
 
   return (
+  <ParallaxLayer>
+    <WaterReflectionText>
+    
     <div onClick={() => inputRef.current?.focus()} className="terminal-box">
+      
       <div className="terminal-bar">
         <div className="flex items-center space-x-2">
           <div className="terminal-dot bg-[#f38ba8]" />
           <div className="terminal-dot bg-[#f9e2af]" />
           <div className="terminal-dot bg-[#a6e3a1]" />
+        
+
         </div>
+        
         <span className="text-xs text-[#a6adc8] ml-2">guest@portfolio:~</span>
       </div>
-
       <div className="terminal-quick-bar">
         <span className="text-zinc-500 py-1">Quick Run:</span>
         {Object.keys(COMMANDS).map((cmdKey) => (
@@ -130,7 +138,7 @@ export default function Terminal() {
             </div>
           </div>
         ))}
-
+        
         <form onSubmit={handleSubmit} className="terminal-input-line flex items-center">
           <Prompt />
           <input
@@ -144,9 +152,12 @@ export default function Terminal() {
             spellCheck={false}
             autoComplete="off"
           />
+          
         </form>
         <div ref={bottomRef} />
+        
       </div>
     </div>
+    </WaterReflectionText></ParallaxLayer>
   );
 }

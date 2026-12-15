@@ -25,6 +25,26 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@keyframes slowWaterSway {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) skewX(0deg);
+  }
+  50% {
+    transform: translate3d(1.5px, -2px, 0) skewX(0.45deg);
+  }
+}
+
+.water-text-slow {
+  animation: slowWaterSway 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-text-slow {
+    animation: none;
+  }
+}
+
 @layer components {
   .terminal-box {
     @apply w-full max-w-[1400px] h-[85vh] flex flex-col rounded-xl bg-[#1e1e2e] border border-[#313244] shadow-2xl overflow-hidden;

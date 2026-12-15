@@ -4,7 +4,7 @@ export const COMMANDS: Record<string, { description: string; execute: () => stri
     execute: () => [
       "     ⣤⠤⣄           guest@portfolio",
       "    ⢰⡇⠀⠹⢦⡤⢤⣄      ----------------",
-      " ⢠⡴⠞⠋⠀⠀⠀⠀⠀⢀⡾      OS: Arch Linux x86_64 / Windows Terminal",
+      " ⢠⡴⠞⠋⠀⠀⠀⠀⠀⢀⡾      OS: Arch Linux x86_64",
       " ⠘⢧⣄⡀⠀⠀⠀⠀⠀⢻       Host: Systems & Backend Developer",
       "    ⣿⠀⠀  ⣀⣀⣀⣱     Kernel: Node.js / Express / Python",
       "  ⠀⠀⢿⣤⠶⠋          Database: MongoDB, SQL, PostgreSQL, Mongoose",
