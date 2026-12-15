@@ -16,41 +16,20 @@ const STEP = 1 / 60;
 const SLEEP_BELOW = 0.002;
 
 /* ---------- JS port of the shader's ambient noise ---------- */
-const fract = (x: number) => x - Math.floor(x);
-
-function hash21(px: number, py: number) {
-  let x = fract(px * 123.34);
-  let y = fract(py * 456.21);
-  const d = x * (x + 45.32) + y * (y + 45.32);
-  x += d;
-  y += d;
-  return fract(x * y);
-}
-
-function noise(px: number, py: number) {
-  const ix = Math.floor(px);
-  const iy = Math.floor(py);
-  const fx = px - ix;
-  const fy = py - iy;
-  const ux = fx * fx * (3 - 2 * fx);
-  const uy = fy * fy * (3 - 2 * fy);
-  const a = hash21(ix, iy);
-  const b = hash21(ix + 1, iy);
-  const c = hash21(ix, iy + 1);
-  const d = hash21(ix + 1, iy + 1);
-  const m1 = a + (b - a) * ux;
-  const m2 = c + (d - c) * ux;
-  return m1 + (m2 - m1) * uy;
-}
-
 // Mirrors waterSurface() in the fragment shader (without the wake offset)
 function surface(ax: number, ay: number, t: number) {
   const px = ax * 4.8;
   const py = ay * 4.8;
-  const n1 = noise(px + t * 0.12, py - t * 0.08);
-  const n2 = noise(px * 1.85 - t * 0.09 + n1 * 1.15, py * 1.85 - t * 0.13 + n1 * 1.15);
-  const n3 = noise(px * 3.2 - t * 0.14 - n2 * 0.65, py * 3.2 - t * 0.06 - n2 * 0.65);
-  return n1 * 0.45 + n2 * 0.35 + n3 * 0.2;
+
+  const qx = px + 0.35 * Math.sin(py * 1.3 + t * 0.35);
+  const qy = py + 0.35 * Math.sin(px * 1.1 - t * 0.3);
+
+  const h =
+    Math.sin(qx * 1.7 + qy * 0.9 + t * 0.5) * 0.5 +
+    Math.sin(-qx * 1.1 + qy * 2.1 - t * 0.4) * 0.3 +
+    Math.sin(qx * 3.1 + qy * 2.6 + t * 0.7) * 0.2;
+
+  return h * 0.3 + 0.5;
 }
 
 export interface WaterSample {

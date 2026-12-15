@@ -27,41 +27,26 @@ const fragmentShader = /* glsl */ `
   uniform vec2 uResolution;
   uniform float uTime;
 
-  float hash21(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
-  }
-
-  float noise(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    vec2 u = f * f * (3.0 - 2.0 * f);
-
-    float a = hash21(i);
-    float b = hash21(i + vec2(1.0, 0.0));
-    float c = hash21(i + vec2(0.0, 1.0));
-    float d = hash21(i + vec2(1.0, 1.0));
-
-    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-  }
-
   float waterSurface(vec2 aspectUv, float t, vec2 offset) {
-    vec2 p = aspectUv * 4.8 + offset;
+      vec2 p = aspectUv * 4.8 + offset;
 
-    float n1 = noise(p + vec2(t * 0.12, -t * 0.08));
-    float n2 = noise(p * 1.85 - vec2(t * 0.09, t * 0.13) + n1 * 1.15);
-    float n3 = noise(p * 3.2 + vec2(-t * 0.14, -t * 0.06) - n2 * 0.65);
+      // gentle domain warp so the waves aren't a regular sine pattern
+      vec2 q = p + 0.35 * vec2(sin(p.y * 1.3 + t * 0.35), sin(p.x * 1.1 - t * 0.3));
 
-    return n1 * 0.45 + n2 * 0.35 + n3 * 0.2;
-  }
+      float h =
+        sin(q.x * 1.7 + q.y * 0.9 + t * 0.5) * 0.5 +
+        sin(-q.x * 1.1 + q.y * 2.1 - t * 0.4) * 0.3 +
+        sin(q.x * 3.1 + q.y * 2.6 + t * 0.7) * 0.2;
+
+      return h * 0.3 + 0.5;
+    }
 
   void main() {
     float aspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 aspectUv = vec2(vUv.x * aspect, vUv.y);
     vec2 texel = 1.0 / max(uResolution, vec2(1.0));
 
-    vec3 w = texture2D(uWake, vUv).rgb;
+    vec3 w = vec3(0.5019608); // TEST: ignore the wake texture (128/255 = "zero")
     float wh = w.r * 2.0 - 1.0;
     vec2 wg = w.gb * 2.0 - 1.0;
 
